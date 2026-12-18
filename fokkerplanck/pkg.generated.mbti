@@ -1,0 +1,28 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "statflow/statflow/fokkerplanck"
+
+// Values
+pub fn circle_entropy(Double, Double) -> Double
+
+pub fn circle_mode_decay(Int32, Double, Double, Double) -> Double
+
+pub fn fpe(Double, Double, Double) -> FPESpec
+
+// Errors
+
+// Types and methods
+pub struct FPESpec {
+  mu : Double
+  gamma : Double
+  d : Double
+}
+pub fn FPESpec::backward(Self, (Double) -> Double, (Double) -> Double, Array[Double]) -> Double
+pub fn FPESpec::evolve(Self, Array[Double], Double) -> Array[Double]
+pub fn FPESpec::expectation(Self, (Double) -> Double, Array[Double]) -> Double
+pub fn FPESpec::hermite_mode(Self, Int32, Double) -> Double
+pub fn FPESpec::kl_to_stationary(Self, Array[Double]) -> Double
+pub fn FPESpec::stationary_var(Self) -> Double
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,36 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "statflow/statflow/cov"
+
+// Values
+pub fn affine(Double, Double, Double, Double) -> FlowMap
+
+pub fn compose(FlowMap, FlowMap) -> FlowMap
+
+pub fn coupling(Bool, Double, Double) -> FlowMap
+
+pub fn id2() -> FlowMap
+
+pub fn orbit_radius(Array[Double]) -> Double
+
+pub fn radial_quotient_logpdf(Double, Double) -> Double
+
+pub fn rotate(Double, Array[Double]) -> Array[Double]
+
+// Errors
+
+// Types and methods
+pub(all) enum FlowMap {
+  Id2
+  Affine2(Double, Double, Double, Double)
+  Coupling2(Bool, Double, Double)
+  Compose2(FlowMap, FlowMap)
+}
+pub fn FlowMap::forward(Self, Array[Double]) -> Array[Double]
+pub fn FlowMap::inverse(Self, Array[Double]) -> Array[Double]
+pub fn FlowMap::log_det(Self, Array[Double]) -> Double
+pub fn FlowMap::pullback_logpdf(Self, (Double, Double) -> Double, Array[Double]) -> Double
+pub fn FlowMap::pushforward_logpdf(Self, (Double, Double) -> Double, Array[Double]) -> Double
+
+// Type aliases
+
+// Traits

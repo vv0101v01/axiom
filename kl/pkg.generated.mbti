@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "statflow/statflow/kl"
+
+// Values
+pub fn g1(Double, Double) -> G1
+
+pub fn kl_spec(G1, G1) -> KLSpec
+
+pub fn mix2_log_pdf(Mix2, Double) -> Double
+
+pub fn mix2_swap(Mix2) -> Mix2
+
+pub fn orbit_kl_mix(Mix2, Mix2, Int32, Double) -> Double
+
+pub fn orbit_kl_mix_from(Array[Double], Mix2, Mix2) -> Double
+
+// Errors
+
+// Types and methods
+pub(all) struct G1 {
+  mu : Double
+  sigma : Double
+}
+pub fn G1::log_pdf(Self, Double) -> Double
+
+pub(all) struct KLSpec {
+  p : G1
+  q : G1
+}
+pub fn KLSpec::analytic(Self) -> Double
+pub fn KLSpec::dual_dv(Self, Int32) -> Double
+pub fn KLSpec::dv_optimum(Self) -> Array[Double]
+pub fn KLSpec::dv_value(Self, Double, Double) -> Double
+pub fn KLSpec::mc_orthogonal(Self, Int32, Double) -> Double
+pub fn KLSpec::quotient_invariants(Self) -> Array[Double]
+
+pub(all) struct Mix2 {
+  m1 : Double
+  m2 : Double
+  s1 : Double
+  s2 : Double
+  w : Double
+}
+
+// Type aliases
+
+// Traits

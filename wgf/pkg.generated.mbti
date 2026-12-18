@@ -1,0 +1,28 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "statflow/statflow/wgf"
+
+// Values
+pub fn bb_action_curved(Double, Double, Double, Double) -> Double
+
+pub fn bb_action_linear(Double, Double, Double, Double) -> Double
+
+pub fn circle_entropy(Double, Double) -> Double
+
+pub fn circle_heat_amplitude(Double, Double, Double, Double) -> Double
+
+pub fn w2_gaussian(Double, Double, Double, Double) -> Double
+
+pub fn wgf_spec(Double, Double) -> WGFSpec
+
+// Errors
+
+// Types and methods
+pub struct WGFSpec {
+  pi_mu : Double
+  pi_sigma : Double
+}
+pub fn WGFSpec::particles(Self, Array[Double], Double, Int32, Double) -> Array[Double]
+
+// Type aliases
+
+// Traits

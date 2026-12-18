@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "statflow/statflow"
+
+// Values
+pub const LN_2PI : Double = 1.8378770664093454835366
+
+pub const NUM_TOL : Double = 1.0e-6
+
+pub fn axioms() -> Array[String]
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,33 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "statflow/statflow/cd"
+
+import {
+  "statflow/statflow/numerics",
+}
+
+// Values
+pub fn cd_model(Double, Double) -> CDModel
+
+// Errors
+
+// Types and methods
+pub struct CDModel {
+  mu : Double
+  sigma : Double
+}
+pub fn CDModel::cd_grad(Self, Array[Double], Int32, Double, Double) -> Array[Double]
+pub fn CDModel::cd_grad_quotient(Self, Array[Double], Int32, Double, Double) -> Array[Double]
+pub fn CDModel::energy(Self, Double) -> Double
+pub fn CDModel::neg_phase(Self, Double, Int32, Double, @numerics.Rng) -> Double
+pub fn CDModel::pcd_grad(Self, Array[Double], Array[Double], Int32, Double, Double) -> Array[Double]
+pub fn CDModel::train(Self, Mode, Array[Double], Int32, Int32) -> Self
+
+pub(all) enum Mode {
+  Orthogonal
+  Dual
+  Quotient
+}
+
+// Type aliases
+
+// Traits

@@ -1,0 +1,44 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "statflow/statflow/mle"
+
+// Values
+pub fn bernoulli_natural(Double) -> Double
+
+pub fn mle_spec(Family, Array[Double]) -> MLESpec
+
+pub fn solve_moments(Double, Double) -> Array[Double]
+
+// Errors
+
+// Types and methods
+pub(all) enum Algo {
+  Orthogonal
+  Dual
+  Quotient
+}
+
+pub(all) enum Family {
+  Gaussian
+  Bernoulli
+  SymMixture2
+}
+
+pub struct MLESpec {
+  family : Family
+  data : Array[Double]
+  init : Array[Double]
+}
+pub fn MLESpec::fit(Self, Algo) -> Array[Double]
+pub fn MLESpec::gauge_fix(Self, Array[Double]) -> Array[Double]
+pub fn MLESpec::log_density(Self, Double, Array[Double]) -> Double
+pub fn MLESpec::log_likelihood(Self, Array[Double]) -> Double
+pub fn MLESpec::mle_dual(Self) -> Array[Double]
+pub fn MLESpec::mle_orthogonal(Self) -> Array[Double]
+pub fn MLESpec::mle_quotient(Self) -> Array[Double]
+pub fn MLESpec::orbit_relabel(Self, Array[Double]) -> Array[Double]
+pub fn MLESpec::quotient_coords(Self, Array[Double]) -> Array[Double]
+pub fn MLESpec::with_init(Self, Array[Double]) -> Self
+
+// Type aliases
+
+// Traits

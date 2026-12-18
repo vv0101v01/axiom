@@ -1,0 +1,10 @@
+import {
+  "statflow/statflow/numerics" @num,
+  "statflow/statflow/syntax",
+  "moonbitlang/core/math",
+}
+
+import {
+  "statflow/statflow/numerics" @num,
+  "statflow/statflow/syntax",
+} for "test"

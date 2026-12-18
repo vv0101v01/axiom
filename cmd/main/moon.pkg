@@ -1,0 +1,20 @@
+pkgtype(kind: "executable")
+
+import {
+  "statflow/statflow",
+  "statflow/statflow/numerics" @num,
+  "statflow/statflow/mle",
+  "statflow/statflow/kl",
+  "statflow/statflow/cov",
+  "statflow/statflow/elbo",
+  "statflow/statflow/score",
+  "statflow/statflow/langevin",
+  "statflow/statflow/fokkerplanck" @fp,
+  "statflow/statflow/wgf",
+  "statflow/statflow/fisher",
+  "statflow/statflow/cd",
+  "statflow/statflow/proof",
+  "statflow/statflow/syntax",
+  "moonbitlang/core/env",
+  "moonbitlang/core/string",
+}

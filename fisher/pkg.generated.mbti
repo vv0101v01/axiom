@@ -1,0 +1,47 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "statflow/statflow/fisher"
+
+import {
+  "statflow/statflow/numerics",
+}
+
+// Values
+pub fn cramer_ratio(Array[Double], Double) -> Double
+
+pub fn fisher_aa(Double, Double, Int32, Double) -> Double
+
+pub fn fisher_spec(FisherFamily, Array[Double]) -> FisherSpec
+
+pub fn fisher_uu(Double, Double, Int32, Double) -> Double
+
+pub fn gaussian_log_partition(Double, Double) -> Double
+
+pub fn gaussian_natural(Double, Double) -> Array[Double]
+
+pub fn mixture_score_a(Double, Double, Double) -> Double
+
+pub fn mixture_score_s(Double, Double, Double) -> Double
+
+pub fn partition_hessian(Double, Double) -> @numerics.Mat
+
+pub fn sample_mean_variance(Array[Double]) -> Double
+
+// Errors
+
+// Types and methods
+pub(all) enum FisherFamily {
+  Gaussian1
+  SymMixture2
+}
+
+pub struct FisherSpec {
+  family : FisherFamily
+  params : Array[Double]
+}
+pub fn FisherSpec::empirical_fisher(Self, Array[Double]) -> @numerics.Mat
+pub fn FisherSpec::kl_quadratic(Self, Array[Double]) -> Double
+pub fn FisherSpec::model_fisher(Self) -> @numerics.Mat
+
+// Type aliases
+
+// Traits

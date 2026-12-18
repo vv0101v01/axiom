@@ -1,0 +1,62 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "statflow/statflow/proof"
+
+import {
+  "statflow/statflow/syntax",
+}
+
+// Values
+pub fn bernstein_cert(n~ : Int32, var_bound~ : Double, bound~ : Double, delta~ : Double) -> Result[Cert, String]
+
+pub fn check_bijection(fwd~ : (Int32) -> Int32, bwd~ : (Int32) -> Int32, size~ : Int32) -> Result[Cert, Witness]
+
+pub fn contraction_cert(lipschitz~ : Double, steps~ : Int32, start_error~ : Double) -> Result[Cert, String]
+
+pub fn hoeffding_cert(n~ : Int32, range~ : Double, delta~ : Double) -> Result[Cert, String]
+
+pub fn kleene_stages(lipschitz~ : Double, eps~ : Double) -> Result[Cert, String]
+
+pub fn label_switching_cert(k~ : Int32) -> Result[Cert, Witness]
+
+pub fn maxentropy_cert(atoms~ : Array[Double], weights~ : Array[Double], variance~ : Double, tol~ : Double) -> Result[Cert, Witness]
+
+pub fn nonnegativity_cert(f~ : @syntax.Expr, lo~ : Double, hi~ : Double, grid~ : Int32, lipschitz~ : Double, outside~ : Double, tol~ : Double) -> Result[Cert, Witness]
+
+pub fn orbit_count_burnside(fixed_point_counts~ : Array[Int32], group_order~ : Int32) -> Result[Int32, String]
+
+pub fn perm_count(k~ : Int32) -> Result[Int32, String]
+
+pub fn poly_identity_cert(lhs~ : @syntax.Expr, rhs~ : @syntax.Expr, degree_bound~ : Int32, grid~ : Array[Double], tol~ : Double) -> Result[Cert, Witness]
+
+pub fn stationarity_cert(residuals~ : Array[Double], tail_bound~ : Double, tol~ : Double) -> Result[Cert, Witness]
+
+// Errors
+
+// Types and methods
+pub struct Cert {
+  via : ProofMethod
+  statement : String
+  bound : Double
+}
+pub fn Cert::to_text(Self) -> String
+
+pub(all) enum ProofMethod {
+  LocalGlobal
+  Contradiction
+  Probabilistic
+  Coinduction
+  Transfinite
+  Compactness
+  Universal
+  Bijective
+}
+pub fn ProofMethod::name(Self) -> String
+
+pub struct Witness {
+  at : Array[Double]
+  message : String
+}
+
+// Type aliases
+
+// Traits

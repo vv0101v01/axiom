@@ -1,0 +1,103 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "statflow/statflow/syntax"
+
+// Values
+pub fn c(value~ : Double) -> Expr
+
+pub fn cos(arg~ : Expr) -> Expr
+
+pub fn degree(Expr) -> Int32
+
+pub fn eval(Expr, Array[Double]) -> Result[Double, EvalError]
+
+pub fn eval_dual(Expr, Array[Double], Array[Double]) -> Result[Dual, EvalError]
+
+pub fn exp(arg~ : Expr) -> Expr
+
+pub fn[A] fold(Expr, lit~ : (Double) -> A, varr~ : (Int32) -> A, add~ : (A, A) -> A, sub~ : (A, A) -> A, mul~ : (A, A) -> A, div~ : (A, A) -> A, neg~ : (A) -> A, powf~ : (A, Int32) -> A, expf~ : (A) -> A, lnf~ : (A) -> A, sinf~ : (A) -> A, cosf~ : (A) -> A, tanhf~ : (A) -> A) -> A
+
+pub fn grad(Expr, Int32) -> Expr
+
+pub fn ipow(Double, Int32) -> Double
+
+pub fn ln(arg~ : Expr) -> Expr
+
+pub fn pow(base~ : Expr, exponent~ : Int32) -> Expr
+
+pub fn pretty(Expr) -> String
+
+pub fn same_expr(Expr, Expr) -> Bool
+
+pub fn simplify(Expr) -> Expr
+
+pub fn sin(arg~ : Expr) -> Expr
+
+pub fn tanh(arg~ : Expr) -> Expr
+
+pub fn v(index~ : Int32) -> Expr
+
+// Errors
+
+// Types and methods
+pub struct Dual {
+  val : Double
+  dot : Double
+}
+pub fn Dual::Dual(val~ : Double, dot~ : Double) -> Self
+pub fn Dual::cos(Self) -> Self
+pub fn Dual::exp(Self) -> Self
+pub fn Dual::ipow(Self, Int32) -> Self
+pub fn Dual::ln(Self) -> Self
+pub fn Dual::sin(Self) -> Self
+pub fn Dual::tanh(Self) -> Self
+pub impl Add for Dual
+pub impl Div for Dual
+pub impl Mul for Dual
+pub impl Neg for Dual
+pub impl Sub for Dual
+
+pub(all) enum EvalError {
+  Unbound(Int32)
+  Domain(String)
+  Overflow(String)
+}
+pub fn EvalError::to_text(Self) -> String
+
+pub(all) enum Expr {
+  Lit(Double)
+  Var(Int32)
+  Add(Expr, Expr)
+  Sub(Expr, Expr)
+  Mul(Expr, Expr)
+  Div(Expr, Expr)
+  Neg(Expr)
+  Pow(Expr, Int32)
+  Exp(Expr)
+  Ln(Expr)
+  Sin(Expr)
+  Cos(Expr)
+  Tanh(Expr)
+}
+pub impl Add for Expr
+pub impl Div for Expr
+pub impl Mul for Expr
+pub impl Neg for Expr
+pub impl Sub for Expr
+
+pub struct Linear {
+  val : Double
+}
+pub fn Linear::Linear(Double) -> Self
+pub impl Add for Linear
+pub impl Mul for Linear
+
+pub struct LogProb {
+  val : Double
+}
+pub fn LogProb::LogProb(Double) -> Self
+pub fn LogProb::or(Self, Self) -> Self
+pub impl Add for LogProb
+
+// Type aliases
+
+// Traits

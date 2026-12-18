@@ -1,0 +1,35 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "statflow/statflow/score"
+
+// Values
+pub fn fit_dsm(Array[Double], Double, Int32, Double, Int32, Double) -> ScoreModel
+
+pub fn fit_hyvarinen(Array[Double], Int32) -> ScoreModel
+
+pub fn fit_quotient(Array[Double], Int32) -> ScoreModel
+
+pub fn score_model(Double, Double) -> ScoreModel
+
+// Errors
+
+// Types and methods
+pub(all) enum Fit {
+  Orthogonal
+  Dual
+  Quotient
+}
+
+pub struct ScoreModel {
+  mu : Double
+  sigma : Double
+}
+pub fn ScoreModel::dsm_loss(Self, Array[Double], Double, Int32, Double) -> Double
+pub fn ScoreModel::fit(Self, Fit, Array[Double], Int32) -> Self
+pub fn ScoreModel::hyvarinen_loss(Self, Array[Double]) -> Double
+pub fn ScoreModel::hyvarinen_point(Self, Double) -> Double
+pub fn ScoreModel::score(Self, Double) -> Double
+pub fn ScoreModel::score_div(Self) -> Double
+
+// Type aliases
+
+// Traits

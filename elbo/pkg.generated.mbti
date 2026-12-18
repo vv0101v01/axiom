@@ -1,0 +1,38 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "statflow/statflow/elbo"
+
+// Values
+pub fn swap_guide(Double, Double, Double, Double) -> Array[Double]
+
+pub fn vi_problem(Double, Double, Double) -> VIProblem
+
+pub fn vi_problem2(Double, Double, Double, Double) -> VIProblem2
+
+// Errors
+
+// Types and methods
+pub struct VIProblem {
+  x : Double
+  tau : Double
+  sigma : Double
+}
+pub fn VIProblem::elbo(Self, Double, Double) -> Double
+pub fn VIProblem::elbo_gap(Self, Double, Double) -> Double
+pub fn VIProblem::elbo_grad(Self, Double, Double) -> Array[Double]
+pub fn VIProblem::grad_orthogonal(Self, Double, Double, Int32, Double) -> Array[Double]
+pub fn VIProblem::log_evidence(Self) -> Double
+pub fn VIProblem::optimize_dual(Self, Int32) -> Array[Double]
+pub fn VIProblem::posterior(Self) -> Array[Double]
+
+pub struct VIProblem2 {
+  x1 : Double
+  x2 : Double
+  tau : Double
+  sigma : Double
+}
+pub fn VIProblem2::elbo(Self, Double, Double, Double, Double) -> Double
+pub fn VIProblem2::optimize_quotient(Self, Int32, Double) -> Array[Double]
+
+// Type aliases
+
+// Traits
